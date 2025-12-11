@@ -180,9 +180,9 @@ button.action--secondary {
   box-shadow: 0 10px 30px rgba(18, 167, 179, 0.35);
 }
 
-button.action--accent {
-  background: linear-gradient(120deg, #ff8f5f, #ff6f90);
-  box-shadow: 0 10px 30px rgba(255, 143, 95, 0.35);
+button.action--tertiary {
+  background: linear-gradient(120deg, #4c9bff, #2fc7b0);
+  box-shadow: 0 10px 30px rgba(60, 159, 217, 0.35);
 }
 
 button.action:disabled {
