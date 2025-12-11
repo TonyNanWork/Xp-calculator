@@ -1,0 +1,248 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Inter", "Segoe UI", Arial, sans-serif;
+  background: radial-gradient(circle at top, #1c2341, #0c0f1c 60%);
+  color: #f3f6ff;
+  min-height: 100vh;
+  padding: 2rem 1rem 3rem;
+}
+
+a {
+  color: #7fbcff;
+}
+
+.app {
+  max-width: 960px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.hero {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  font-size: 0.75rem;
+  color: #7f8aff;
+  margin: 0 0 0.25rem;
+}
+
+.hero h1 {
+  margin: 0 0 0.5rem;
+  font-size: clamp(1.8rem, 4vw, 2.75rem);
+}
+
+.lede {
+  margin: 0;
+  color: #d5ddff;
+  max-width: 640px;
+}
+
+.hero__source {
+  font-size: 0.85rem;
+  color: #aeb6d4;
+}
+
+.panel {
+  background: rgba(7, 10, 22, 0.75);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  padding: 1.25rem;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.35);
+}
+
+.inputs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+label {
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+select,
+input[type="number"] {
+  background: rgba(255, 255, 255, 0.05);
+  color: #f3f6ff;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 10px;
+  padding: 0.6rem 0.75rem;
+  font-size: 1rem;
+}
+
+select:focus,
+input[type="number"]:focus,
+button:focus-visible {
+  outline: 2px solid #78f3ff;
+  outline-offset: 2px;
+}
+
+.hint {
+  color: #aeb6d4;
+}
+
+.notice {
+  margin: 0;
+  padding: 0.75rem 1rem;
+  border-left: 4px solid #ff8b54;
+  background: rgba(255, 139, 84, 0.12);
+  border-radius: 8px;
+  color: #ffd8c4;
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.storage-hint {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #9ab0ff;
+  text-align: right;
+}
+
+.actions h2 {
+  margin: 0;
+  font-size: 1.1rem;
+  color: #d5ddff;
+}
+
+.action-columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.25rem;
+}
+
+.action-column {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.action-column h3 {
+  margin: 0;
+  font-size: 0.95rem;
+  color: #aeb6d4;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+button.action {
+  border: none;
+  border-radius: 12px;
+  padding: 1rem;
+  font-size: 1rem;
+  font-weight: 600;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.35rem;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+button.action span {
+  font-size: 0.85rem;
+  font-weight: 400;
+  color: #d5ddff;
+}
+
+button.action {
+  background: linear-gradient(120deg, #5386ff, #7b5bff);
+  color: #fff;
+  box-shadow: 0 10px 30px rgba(69, 113, 255, 0.35);
+}
+
+button.action--secondary {
+  background: linear-gradient(120deg, #12a7b3, #28c5a2);
+  box-shadow: 0 10px 30px rgba(18, 167, 179, 0.35);
+}
+
+button.action--accent {
+  background: linear-gradient(120deg, #ff8f5f, #ff6f90);
+  box-shadow: 0 10px 30px rgba(255, 143, 95, 0.35);
+}
+
+button.action:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+button.action:not(:disabled):hover {
+  transform: translateY(-2px);
+}
+
+.results {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+}
+
+.result-card {
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 12px;
+  padding: 1rem;
+  min-height: 160px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.result-card h2 {
+  margin: 0;
+  font-size: 1rem;
+  color: #aeb6d4;
+}
+
+.number {
+  font-size: 2rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+.subtext {
+  margin: 0;
+  color: #c4ccf0;
+  font-size: 0.9rem;
+}
+
+.notes ul {
+  margin: 0.5rem 0 0;
+  padding-left: 1.25rem;
+  color: #d5ddff;
+}
+
+.notes li {
+  margin-bottom: 0.35rem;
+}
+
+@media (max-width: 600px) {
+  .hero {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

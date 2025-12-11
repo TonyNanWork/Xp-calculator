@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FFXIV PvP XP Calculator</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Final Fantasy XIV · PvP Series Malmstones</p>
+        <h1>Series EXP Progress Planner</h1>
+        <p class="lede">
+          Track how many Crystalline Conflict or Frontline matches you need to hit your desired Series
+          level using the official Patch 7.3 Malmstone thresholds.
+        </p>
+      </div>
+      <div class="hero__source">
+        <p>Data: <a href="https://ffxiv.consolegameswiki.com/wiki/Series_Malmstones" target="_blank" rel="noreferrer">ConsoleGamesWiki — Series Malmstones</a></p>
+      </div>
+    </header>
+
+    <section class="panel inputs">
+      <div class="field">
+        <label for="current-level">Current Series Level</label>
+        <select id="current-level"></select>
+      </div>
+      <div class="field">
+        <label for="target-level">Target Series Level</label>
+        <select id="target-level"></select>
+      </div>
+      <div class="field">
+        <label for="current-xp">Current Series EXP (into level)</label>
+        <input id="current-xp" type="number" min="0" step="100">
+        <small class="hint" id="xp-hint"></small>
+      </div>
+      <p class="storage-hint" id="storage-status"></p>
+    </section>
+
+    <p class="notice" id="validation-message" hidden></p>
+
+    <section class="panel actions">
+      <h2>Quick Add Series EXP</h2>
+      <div class="action-columns">
+        <div class="action-column">
+          <h3>Crystalline Conflict</h3>
+          <button id="cc-win" class="action">
+            Win <span>+900 Series EXP</span>
+          </button>
+          <button id="cc-loss" class="action action--secondary">
+            Loss <span>+700 Series EXP</span>
+          </button>
+        </div>
+        <div class="action-column">
+          <h3>Rival Wings</h3>
+          <button id="rival-wings-win" class="action">
+            Win <span>+1,250 Series EXP</span>
+          </button>
+          <button id="rival-wings-loss" class="action action--secondary">
+            Loss <span>+750 Series EXP</span>
+          </button>
+        </div>
+        <div class="action-column">
+          <h3>Frontline Placements</h3>
+          <button id="frontline-first" class="action action--accent">
+            1st Place <span>+1,500 Series EXP</span>
+          </button>
+          <button id="frontline-second" class="action action--secondary">
+            2nd Place <span>+1,250 Series EXP</span>
+          </button>
+          <button id="frontline-third" class="action action--secondary">
+            3rd Place <span>+1,000 Series EXP</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel results">
+      <div class="result-card">
+        <h2>XP Needed</h2>
+        <p class="number" id="xp-needed">-</p>
+        <p class="subtext" id="levels-remaining">-</p>
+      </div>
+      <div class="result-card">
+        <h2>CC Wins (+900)</h2>
+        <p class="number" id="cc-wins">-</p>
+        <p class="subtext" id="cc-detail"></p>
+      </div>
+      <div class="result-card">
+        <h2>Frontline 1st (+1,500)</h2>
+        <p class="number" id="frontline-wins">-</p>
+        <p class="subtext" id="frontline-detail"></p>
+      </div>
+    </section>
+
+    <section class="panel notes">
+      <h3>How it works</h3>
+      <ul>
+        <li>Series EXP thresholds mirror the Series 9 (Patch 7.3) Malmstone chart.</li>
+        <li>Buttons add the exact Series EXP listed on the Lodestone &amp; wiki (wins and losses).</li>
+        <li>Use the loss/placement buttons to simulate slower runs, or edit the XP field manually.</li>
+      </ul>
+    </section>
+  </main>
+
+  <script src="xp-data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
